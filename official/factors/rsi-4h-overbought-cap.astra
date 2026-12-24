@@ -1,0 +1,56 @@
+{
+  "kind": "factor",
+  "package_id": "astra-official/factor-rsi-4h-overbought-cap",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "4H RSI 防超买追高上限",
+    "summary": "拒绝在 RSI > 68 的情绪过热区开多。",
+    "description_md": "## 4H RSI 防超买追高上限\n\n拒绝在 RSI > 68 的情绪过热区开多。\n\n可在 AstraQuant 策略工作台「因子与规则积木库」中直接组合到任意策略的做多/做空条件。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor",
+      "4h",
+      "long"
+    ],
+    "style": "multi_factor",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "rsi_4h"
+    ],
+    "required_playbooks": [],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "4H RSI 防超买追高上限",
+    "direction": "long",
+    "conditions": [
+      {
+        "feature": "rsi_4h",
+        "op": "<=",
+        "value": 68.0
+      }
+    ],
+    "description": "拒绝在 RSI > 68 的情绪过热区开多。"
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "cc53f1b165e399b3ee1b72b163b46e12f8a4947f9f4f1ea004c0f18ad11a9282"
+  }
+}

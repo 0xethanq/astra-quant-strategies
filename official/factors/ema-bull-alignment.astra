@@ -1,0 +1,57 @@
+{
+  "kind": "factor",
+  "package_id": "astra-official/factor-ema-bull-alignment",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "4H EMA21/55 多头排列",
+    "summary": "短期均线位于中期均线之上，确认上升趋势结构。",
+    "description_md": "## 4H EMA21/55 多头排列\n\n短期均线位于中期均线之上，确认上升趋势结构。\n\n可在 AstraQuant 策略工作台「因子与规则积木库」中直接组合到任意策略的做多/做空条件。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor",
+      "4h",
+      "long"
+    ],
+    "style": "multi_factor",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "ema21_4h",
+      "ema55_4h"
+    ],
+    "required_playbooks": [],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "4H EMA21/55 多头排列",
+    "direction": "long",
+    "conditions": [
+      {
+        "feature": "ema21_4h",
+        "op": ">",
+        "value": "ema55_4h"
+      }
+    ],
+    "description": "短期均线位于中期均线之上，确认上升趋势结构。"
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "a6993e2559281f5da6044234ed07acd66c04f7e3fb6eae871f6ddc4561e58997"
+  }
+}

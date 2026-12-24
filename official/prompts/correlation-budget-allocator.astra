@@ -1,0 +1,50 @@
+{
+  "kind": "prompt",
+  "package_id": "astra-official/prompt-correlation-budget-allocator",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "高相关性组合预算官",
+    "summary": "防止同时押注高度同源的多个山寨币导致隐藏杠杆成倍放大。",
+    "description_md": "## 高相关性组合预算官\n\n防止同时押注高度同源的多个山寨币导致隐藏杠杆成倍放大。\n\n导入时会自动将示例合约符号（如 `BTC-USDT-SWAP`）本地化为当前专版格式（Gate 为 `BTC_USDT`，Binance 为 `BTCUSDT`）。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "portfolio",
+      "correlation"
+    ],
+    "style": "discretionary",
+    "timeframe": "multi",
+    "risk_tier": "conservative"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "requires_llm": true,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "高相关性组合预算官",
+    "description": "防止同时押注高度同源的多个山寨币导致隐藏杠杆成倍放大。",
+    "editor_mode": "advanced",
+    "pipelines": {},
+    "trading_system": "你是 AstraQuant 专业风控与量化交易决策模块「高相关性组合预算官」。\n核心准则：防止同时押注高度同源的多个山寨币导致隐藏杠杆成倍放大。\n1. 严格基于输入的行情因子与持仓快照决策，禁止臆造价格或指标。\n2. 对 BTC-USDT-SWAP 与 ETH-USDT-SWAP 等主力合约，必须优先核对 4H 闭合柱趋势、ATR 波动率与止损空间。\n3. 当证据不足、盈亏比偏低或存在明显追高杀跌风险时，优先输出 WAIT/HOLD 保护本金。\n4. 严禁建议突破系统硬性风控上限（最大杠杆、单笔风险比例与组合敞口）。",
+    "trading_user": "",
+    "evolution_system": "",
+    "evolution_user": "",
+    "allowed_variables": []
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "9ee9ef88278d82ca6795f60cfcc2941d9420a186b0af650c9a36029c5b7b031d"
+  }
+}

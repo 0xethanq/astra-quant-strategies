@@ -1,0 +1,107 @@
+{
+  "kind": "strategy",
+  "package_id": "astra-official/v3-btc-macro-trend-rider",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "BTC 宏观过滤多因子顺势策略 V3",
+    "summary": "以 BTC 14 日动量为大盘开关，叠加 EMA21/55 与 ATR 波动率门槛，由 AI 复核入场时机。",
+    "description_md": "## BTC 宏观过滤多因子顺势策略 V3\n\n以 BTC 14 日动量为大盘开关，叠加 EMA21/55 与 ATR 波动率门槛，由 AI 复核入场时机。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "btc-macro",
+      "v3",
+      "atr-filter"
+    ],
+    "style": "multi_factor",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "ema21_4h",
+      "ema55_4h",
+      "atr_4h_pct",
+      "btc_ret_14d_pct",
+      "rsi_4h"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": true,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "V3 BTC Macro Trend Rider",
+    "mode": "candidate_portfolio_v3",
+    "schema_version": "candidate_portfolio_v3",
+    "cadence_minutes": 60,
+    "exit_policy": "managed",
+    "counter_4h_policy": "strict_4h",
+    "veto_mode": "llm_veto",
+    "rules": {
+      "long": [
+        {
+          "feature": "btc_ret_14d_pct",
+          "op": ">=",
+          "value": 2.0
+        },
+        {
+          "feature": "ema21_4h",
+          "op": ">",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "atr_4h_pct",
+          "op": "<=",
+          "value": 4.5
+        },
+        {
+          "feature": "rsi_4h",
+          "op": "<=",
+          "value": 68.0
+        }
+      ],
+      "short": [
+        {
+          "feature": "btc_ret_14d_pct",
+          "op": "<=",
+          "value": -2.0
+        },
+        {
+          "feature": "ema21_4h",
+          "op": "<",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "atr_4h_pct",
+          "op": "<=",
+          "value": 4.5
+        },
+        {
+          "feature": "rsi_4h",
+          "op": ">=",
+          "value": 32.0
+        }
+      ],
+      "stop_atr": 2.6,
+      "trail_atr": 3.2
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "ce40e31eb87b813a626f408625dda22e3a094c8f8175f1c35f8bb9a76e6e4f56"
+  }
+}

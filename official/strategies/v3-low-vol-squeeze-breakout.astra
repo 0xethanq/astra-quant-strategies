@@ -1,0 +1,87 @@
+{
+  "kind": "strategy",
+  "package_id": "astra-official/v3-low-vol-squeeze-breakout",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "低波动压缩后突破 V3（防极端插针）",
+    "summary": "只在 4H ATR 波动率温和区间触发唐奇安通道突破，规避消息面暴涨暴跌后的追单。",
+    "description_md": "## 低波动压缩后突破 V3（防极端插针）\n\n只在 4H ATR 波动率温和区间触发唐奇安通道突破，规避消息面暴涨暴跌后的追单。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "low-vol",
+      "squeeze",
+      "breakout",
+      "v3"
+    ],
+    "style": "breakout",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "close_4h",
+      "donchian_high_60_4h",
+      "donchian_low_60_4h",
+      "atr_4h_pct"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": true,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "V3 Low-Vol Squeeze Breakout",
+    "mode": "candidate_portfolio_v3",
+    "schema_version": "candidate_portfolio_v3",
+    "cadence_minutes": 60,
+    "exit_policy": "managed",
+    "counter_4h_policy": "strict_4h",
+    "veto_mode": "llm_veto",
+    "rules": {
+      "long": [
+        {
+          "feature": "close_4h",
+          "op": ">",
+          "value": "donchian_high_60_4h"
+        },
+        {
+          "feature": "atr_4h_pct",
+          "op": "<=",
+          "value": 3.2
+        }
+      ],
+      "short": [
+        {
+          "feature": "close_4h",
+          "op": "<",
+          "value": "donchian_low_60_4h"
+        },
+        {
+          "feature": "atr_4h_pct",
+          "op": "<=",
+          "value": 3.2
+        }
+      ],
+      "stop_atr": 2.8,
+      "trail_atr": 3.5
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "eba1ae21e5e9616c92e76204456ca37b160f7515fbb99e76f097fff92e4361fa"
+  }
+}

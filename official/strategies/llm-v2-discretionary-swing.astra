@@ -1,0 +1,57 @@
+{
+  "kind": "strategy",
+  "package_id": "astra-official/llm-v2-discretionary-swing",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "AI 自主波段组合决策（LLM Portfolio V2）",
+    "summary": "经典全自主 AI 组合规划模式，适合搭配定制交易员提示词与新闻事件唤醒。",
+    "description_md": "## AI 自主波段组合决策（LLM Portfolio V2）\n\n经典全自主 AI 组合规划模式，适合搭配定制交易员提示词与新闻事件唤醒。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "llm-v2",
+      "discretionary",
+      "swing"
+    ],
+    "style": "discretionary",
+    "timeframe": "1h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [],
+    "required_playbooks": [],
+    "requires_llm": true,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "LLM Portfolio V2 Discretionary Swing",
+    "mode": "llm_portfolio_v2",
+    "schema_version": "llm_portfolio_v2",
+    "cadence_minutes": 60,
+    "exit_policy": "managed",
+    "counter_4h_policy": "strict_4h",
+    "veto_mode": "llm_veto",
+    "council_enabled": false,
+    "prompt_instruction": "Prioritize clean 4H trend structure on BTC-USDT-SWAP and ETH-USDT-SWAP; avoid overtrading in low-efficiency ranges.",
+    "advisory_risk": {
+      "ASTRA_MAX_LEVERAGE": 4.0,
+      "ASTRA_RISK_PER_TRADE_RATIO": 0.015
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "e7b24f30708b00ef3f7d993e37ff1cc49b825527450f64cbec91511890fabb8e"
+  }
+}

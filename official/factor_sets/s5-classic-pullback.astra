@@ -1,0 +1,113 @@
+{
+  "kind": "factor_set",
+  "package_id": "astra-official/fset-s5-classic-pullback",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "经典 S5 顺势回撤复位组合",
+    "summary": "EMA21/55 排列 + 14D 趋势 + 3D 回撤 + RSI 复位 + BTC 护航。",
+    "description_md": "## 经典 S5 顺势回撤复位组合\n\nEMA21/55 排列 + 14D 趋势 + 3D 回撤 + RSI 复位 + BTC 护航。\n\n可在工作台一键套用到 `candidate_portfolio_v3` 或 `quant_pure` 策略草案，并直接运行历史回放。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor-set",
+      "4h",
+      "trend"
+    ],
+    "style": "trend",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "ema21_4h",
+      "ema55_4h",
+      "ret_14d_pct",
+      "ret_3d_pct",
+      "rsi_4h",
+      "btc_ret_14d_pct"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "经典 S5 顺势回撤复位组合",
+    "description": "EMA21/55 排列 + 14D 趋势 + 3D 回撤 + RSI 复位 + BTC 护航。",
+    "rules": {
+      "long": [
+        {
+          "feature": "ema21_4h",
+          "op": ">",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "ret_14d_pct",
+          "op": ">=",
+          "value": 4.0
+        },
+        {
+          "feature": "ret_3d_pct",
+          "op": "<=",
+          "value": -1.5
+        },
+        {
+          "feature": "rsi_4h",
+          "op": "<=",
+          "value": 42.0
+        },
+        {
+          "feature": "btc_ret_14d_pct",
+          "op": ">=",
+          "value": -5.0
+        }
+      ],
+      "short": [
+        {
+          "feature": "ema21_4h",
+          "op": "<",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "ret_14d_pct",
+          "op": "<=",
+          "value": -4.0
+        },
+        {
+          "feature": "ret_3d_pct",
+          "op": ">=",
+          "value": 1.5
+        },
+        {
+          "feature": "rsi_4h",
+          "op": ">=",
+          "value": 58.0
+        },
+        {
+          "feature": "btc_ret_14d_pct",
+          "op": "<=",
+          "value": 5.0
+        }
+      ],
+      "stop_atr": 2.5,
+      "trail_atr": 3.0
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "efae33fea5c72b74a40304752164c6c9b81060da0219e4303fdb9ed1613bda43"
+  }
+}

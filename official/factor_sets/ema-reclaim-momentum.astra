@@ -1,0 +1,102 @@
+{
+  "kind": "factor_set",
+  "package_id": "astra-official/fset-ema-reclaim-momentum",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "收盘重站 EMA21 动量确认",
+    "summary": "顺中期趋势且价格重新站上/跌破 EMA21 触发入场。",
+    "description_md": "## 收盘重站 EMA21 动量确认\n\n顺中期趋势且价格重新站上/跌破 EMA21 触发入场。\n\n可在工作台一键套用到 `candidate_portfolio_v3` 或 `quant_pure` 策略草案，并直接运行历史回放。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor-set",
+      "4h",
+      "trend"
+    ],
+    "style": "trend",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "close_4h",
+      "ema21_4h",
+      "ema55_4h",
+      "ret_3d_pct",
+      "rsi_4h"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "收盘重站 EMA21 动量确认",
+    "description": "顺中期趋势且价格重新站上/跌破 EMA21 触发入场。",
+    "rules": {
+      "long": [
+        {
+          "feature": "close_4h",
+          "op": ">",
+          "value": "ema21_4h"
+        },
+        {
+          "feature": "ema21_4h",
+          "op": ">",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "ret_3d_pct",
+          "op": ">=",
+          "value": 0.5
+        },
+        {
+          "feature": "rsi_4h",
+          "op": "<=",
+          "value": 64.0
+        }
+      ],
+      "short": [
+        {
+          "feature": "close_4h",
+          "op": "<",
+          "value": "ema21_4h"
+        },
+        {
+          "feature": "ema21_4h",
+          "op": "<",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "ret_3d_pct",
+          "op": "<=",
+          "value": -0.5
+        },
+        {
+          "feature": "rsi_4h",
+          "op": ">=",
+          "value": 36.0
+        }
+      ],
+      "stop_atr": 2.4,
+      "trail_atr": 3.0
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "ff1d110bbce435278c5f95985ca6b961a00dd6d058b48ed3e8c6b7917720b515"
+  }
+}

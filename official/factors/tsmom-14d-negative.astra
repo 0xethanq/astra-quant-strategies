@@ -1,0 +1,56 @@
+{
+  "kind": "factor",
+  "package_id": "astra-official/factor-tsmom-14d-negative",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "14日时间序列负动量",
+    "summary": "14 日累计跌幅 <= -3%，确认中期下行势能。",
+    "description_md": "## 14日时间序列负动量\n\n14 日累计跌幅 <= -3%，确认中期下行势能。\n\n可在 AstraQuant 策略工作台「因子与规则积木库」中直接组合到任意策略的做多/做空条件。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor",
+      "4h",
+      "short"
+    ],
+    "style": "multi_factor",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "ret_14d_pct"
+    ],
+    "required_playbooks": [],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "14日时间序列负动量",
+    "direction": "short",
+    "conditions": [
+      {
+        "feature": "ret_14d_pct",
+        "op": "<=",
+        "value": -3.0
+      }
+    ],
+    "description": "14 日累计跌幅 <= -3%，确认中期下行势能。"
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "158a7336cd1726ca73a2060fdb77131bfdbda45a599bf1b4fa170f7c057a2d22"
+  }
+}

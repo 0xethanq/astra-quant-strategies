@@ -1,0 +1,62 @@
+{
+  "kind": "strategy",
+  "package_id": "astra-official/v3-council-conservative-guardian",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "V3 多模型投委会否决（保守防守版）",
+    "summary": "由多角色投委会对 4H 候选机会进行二次会审，仅高共识、低波动失真标的放行。",
+    "description_md": "## V3 多模型投委会否决（保守防守版）\n\n由多角色投委会对 4H 候选机会进行二次会审，仅高共识、低波动失真标的放行。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "v3",
+      "council",
+      "conservative",
+      "multi-model"
+    ],
+    "style": "trend",
+    "timeframe": "4h",
+    "risk_tier": "conservative"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [],
+    "required_playbooks": [
+      "S4_DONCHIAN_BREAKOUT",
+      "S5_TREND_PULLBACK"
+    ],
+    "requires_llm": true,
+    "requires_council": true
+  },
+  "payload": {
+    "name": "V3 Council Conservative Guardian",
+    "mode": "candidate_portfolio_v3",
+    "schema_version": "candidate_portfolio_v3",
+    "cadence_minutes": 120,
+    "exit_policy": "managed",
+    "counter_4h_policy": "strict_4h",
+    "veto_mode": "council_veto",
+    "council_enabled": true,
+    "prompt_instruction": "Reject any candidate lacking clear 4H structure alignment or showing elevated whipsaw risk.",
+    "advisory_risk": {
+      "ASTRA_MAX_LEVERAGE": 3.0,
+      "ASTRA_RISK_PER_TRADE_RATIO": 0.01,
+      "ASTRA_MIN_RISK_REWARD": 1.8
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "154d037bac1eee781ba8447c2b30d205aa5142f4238161c9bae22f47b03236a7"
+  }
+}

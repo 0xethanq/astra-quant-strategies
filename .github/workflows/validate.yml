@@ -1,0 +1,22 @@
+name: Validate .astra Packages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run validator unit tests
+        run: python3 -m unittest discover -s tools -p "test_*.py" -v
+      - name: Validate all official .astra packages
+        run: python3 tools/validate_package.py official/
+      - name: Verify catalog index is up to date
+        run: python3 tools/build_catalog_index.py --check

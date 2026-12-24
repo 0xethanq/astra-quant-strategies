@@ -1,0 +1,81 @@
+{
+  "kind": "factor_set",
+  "package_id": "astra-official/fset-low-vol-donchian-breakout",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "低波动压缩唐奇安突破",
+    "summary": "ATR <= 3% 期间触发 60 柱通道突破，过滤高噪声刺破。",
+    "description_md": "## 低波动压缩唐奇安突破\n\nATR <= 3% 期间触发 60 柱通道突破，过滤高噪声刺破。\n\n可在工作台一键套用到 `candidate_portfolio_v3` 或 `quant_pure` 策略草案，并直接运行历史回放。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor-set",
+      "4h",
+      "breakout"
+    ],
+    "style": "breakout",
+    "timeframe": "4h",
+    "risk_tier": "conservative"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "close_4h",
+      "donchian_high_60_4h",
+      "atr_4h_pct",
+      "donchian_low_60_4h"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "低波动压缩唐奇安突破",
+    "description": "ATR <= 3% 期间触发 60 柱通道突破，过滤高噪声刺破。",
+    "rules": {
+      "long": [
+        {
+          "feature": "close_4h",
+          "op": ">",
+          "value": "donchian_high_60_4h"
+        },
+        {
+          "feature": "atr_4h_pct",
+          "op": "<=",
+          "value": 3.0
+        }
+      ],
+      "short": [
+        {
+          "feature": "close_4h",
+          "op": "<",
+          "value": "donchian_low_60_4h"
+        },
+        {
+          "feature": "atr_4h_pct",
+          "op": "<=",
+          "value": 3.0
+        }
+      ],
+      "stop_atr": 2.8,
+      "trail_atr": 3.4
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "ccee35df85fdaefd80a97a72c5a2b483365605f29275ca610a52035f6620035d"
+  }
+}

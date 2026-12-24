@@ -1,0 +1,91 @@
+{
+  "kind": "strategy",
+  "package_id": "astra-official/quant-pure-donchian-breakout",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "纯量化 4H 唐奇安突破（零 Token 确定性）",
+    "summary": "100% 确定性 4H 收盘突破 60 根唐奇安通道 + 14 日动量确认，无需 LLM API 费用。",
+    "description_md": "## 纯量化 4H 唐奇安突破（零 Token 确定性）\n\n100% 确定性 4H 收盘突破 60 根唐奇安通道 + 14 日动量确认，无需 LLM API 费用。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "quant-pure",
+      "zero-token",
+      "donchian",
+      "4h"
+    ],
+    "style": "breakout",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "close_4h",
+      "donchian_high_60_4h",
+      "donchian_low_60_4h",
+      "ret_14d_pct"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "Quant Pure 4H Donchian Breakout",
+    "mode": "quant_pure",
+    "schema_version": "quant_pure",
+    "cadence_minutes": 60,
+    "exit_policy": "managed",
+    "counter_4h_policy": "strict_4h",
+    "veto_mode": "deterministic",
+    "rules": {
+      "long": [
+        {
+          "feature": "close_4h",
+          "op": ">",
+          "value": "donchian_high_60_4h"
+        },
+        {
+          "feature": "ret_14d_pct",
+          "op": ">=",
+          "value": 3.0
+        }
+      ],
+      "short": [
+        {
+          "feature": "close_4h",
+          "op": "<",
+          "value": "donchian_low_60_4h"
+        },
+        {
+          "feature": "ret_14d_pct",
+          "op": "<=",
+          "value": -3.0
+        }
+      ],
+      "stop_atr": 3.0,
+      "trail_atr": 3.5
+    },
+    "advisory_risk": {
+      "ASTRA_MAX_LEVERAGE": 3.0,
+      "ASTRA_RISK_PER_TRADE_RATIO": 0.015
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "824c90913024e175488ed68889c9e394bf7a353de35eb8f705a23f6287796ffe"
+  }
+}

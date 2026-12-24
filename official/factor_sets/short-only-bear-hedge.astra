@@ -1,0 +1,81 @@
+{
+  "kind": "factor_set",
+  "package_id": "astra-official/fset-short-only-bear-hedge",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "仅做空熊市下跌对冲组合",
+    "summary": "在 BTC 与标的同步走弱时自动捕捉空头下行趋势。",
+    "description_md": "## 仅做空熊市下跌对冲组合\n\n在 BTC 与标的同步走弱时自动捕捉空头下行趋势。\n\n可在工作台一键套用到 `candidate_portfolio_v3` 或 `quant_pure` 策略草案，并直接运行历史回放。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor-set",
+      "4h",
+      "trend"
+    ],
+    "style": "trend",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "ema21_4h",
+      "ema55_4h",
+      "btc_ret_14d_pct",
+      "ret_14d_pct",
+      "rsi_4h"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "仅做空熊市下跌对冲组合",
+    "description": "在 BTC 与标的同步走弱时自动捕捉空头下行趋势。",
+    "rules": {
+      "long": [],
+      "short": [
+        {
+          "feature": "ema21_4h",
+          "op": "<",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "btc_ret_14d_pct",
+          "op": "<=",
+          "value": -2.0
+        },
+        {
+          "feature": "ret_14d_pct",
+          "op": "<=",
+          "value": -3.0
+        },
+        {
+          "feature": "rsi_4h",
+          "op": ">=",
+          "value": 35.0
+        }
+      ],
+      "stop_atr": 2.8,
+      "trail_atr": 3.5
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "e26b179c5fe3ac8e17372526b56ccb150f92e74552deea18291909f4c30fde64"
+  }
+}

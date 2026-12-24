@@ -1,0 +1,91 @@
+{
+  "kind": "factor_set",
+  "package_id": "astra-official/fset-ema-cross-anti-chase",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "EMA 趋势排列防追高组合",
+    "summary": "EMA21/55 同向且 RSI 处于中性舒适区，回避极端追单。",
+    "description_md": "## EMA 趋势排列防追高组合\n\nEMA21/55 同向且 RSI 处于中性舒适区，回避极端追单。\n\n可在工作台一键套用到 `candidate_portfolio_v3` 或 `quant_pure` 策略草案，并直接运行历史回放。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor-set",
+      "4h",
+      "trend"
+    ],
+    "style": "trend",
+    "timeframe": "4h",
+    "risk_tier": "conservative"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "ema21_4h",
+      "ema55_4h",
+      "close_4h",
+      "rsi_4h"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "EMA 趋势排列防追高组合",
+    "description": "EMA21/55 同向且 RSI 处于中性舒适区，回避极端追单。",
+    "rules": {
+      "long": [
+        {
+          "feature": "ema21_4h",
+          "op": ">",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "close_4h",
+          "op": ">",
+          "value": "ema21_4h"
+        },
+        {
+          "feature": "rsi_4h",
+          "op": "<=",
+          "value": 62.0
+        }
+      ],
+      "short": [
+        {
+          "feature": "ema21_4h",
+          "op": "<",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "close_4h",
+          "op": "<",
+          "value": "ema21_4h"
+        },
+        {
+          "feature": "rsi_4h",
+          "op": ">=",
+          "value": 38.0
+        }
+      ],
+      "stop_atr": 2.5,
+      "trail_atr": 3.0
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "7306d12cb93b93d46b0761839e517d06c7cbbe30f8188147c5f2ea56b186f5ed"
+  }
+}

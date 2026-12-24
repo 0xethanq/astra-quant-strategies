@@ -1,0 +1,75 @@
+{
+  "kind": "council",
+  "package_id": "astra-official/council-fast-2-seat-low-cost",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "轻量双席位低延迟投委会",
+    "summary": "仅 2 席位（量化审核 + 仲裁官），兼顾多视角校验与极低 Token 开销。",
+    "description_md": "## 轻量双席位低延迟投委会\n\n仅 2 席位（量化审核 + 仲裁官），兼顾多视角校验与极低 Token 开销。\n\n导入后席位模型绑定默认清空并跟随本机主脑模型，可按需在投委会页签单独指定。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "council",
+      "cio",
+      "multi-agent"
+    ],
+    "style": "discretionary",
+    "timeframe": "multi",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "requires_llm": true,
+    "requires_council": true
+  },
+  "payload": {
+    "enabled": true,
+    "consensus_mode": "cio",
+    "timeout_seconds": 60.0,
+    "max_cycle_budget_usd": 0.0,
+    "max_cycle_tokens": 0,
+    "roles": {
+      "quant_reviewer": {
+        "id": "quant_reviewer",
+        "name": "量化信号审官",
+        "role_title": "Quant Reviewer",
+        "description": "核对量化因子一致性与异常值",
+        "weight": 0.5,
+        "temperature": 0.1,
+        "reasoning_effort": "low",
+        "enabled": true,
+        "is_arbitrator": false,
+        "model_id": "",
+        "prompt": "简洁核对候选信号的多周期因子一致性、止损 ATR 合理性与盈亏比，输出不超过 120 字的核心结论。"
+      },
+      "cio": {
+        "id": "cio",
+        "name": "精简仲裁官",
+        "role_title": "Fast Arbitrator",
+        "description": "快速终审决策",
+        "weight": 0.5,
+        "temperature": 0.1,
+        "reasoning_effort": "low",
+        "enabled": true,
+        "is_arbitrator": true,
+        "model_id": "",
+        "prompt": "结合量化审官结论快速给出放行或否决裁决，避免冗余阐述。"
+      }
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "3403663bb3c2b64c1c95bce6e6149a6a2d31e4325ab26d35c026dd386bebb866"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "kind": "factor",
+  "package_id": "astra-official/factor-atr-4h-volatility-ceiling",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "4H ATR 极端波动率上限",
+    "summary": "当 4H ATR 超过 4% 时屏蔽开仓，回避消息插针行情。",
+    "description_md": "## 4H ATR 极端波动率上限\n\n当 4H ATR 超过 4% 时屏蔽开仓，回避消息插针行情。\n\n可在 AstraQuant 策略工作台「因子与规则积木库」中直接组合到任意策略的做多/做空条件。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor",
+      "4h",
+      "both"
+    ],
+    "style": "multi_factor",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "atr_4h_pct"
+    ],
+    "required_playbooks": [],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "4H ATR 极端波动率上限",
+    "direction": "both",
+    "conditions": [
+      {
+        "feature": "atr_4h_pct",
+        "op": "<=",
+        "value": 4.0
+      }
+    ],
+    "description": "当 4H ATR 超过 4% 时屏蔽开仓，回避消息插针行情。"
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "ff6693461c12bb6f9f3055313e70687da575150d7edf177c1d1e490c92428236"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "kind": "factor_set",
+  "package_id": "astra-official/fset-breakout-with-btc-veto",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "唐奇安突破 + BTC 逆势否决",
+    "summary": "在 S4 突破基础上引入 BTC 宏观底线，防止山寨独立假突破。",
+    "description_md": "## 唐奇安突破 + BTC 逆势否决\n\n在 S4 突破基础上引入 BTC 宏观底线，防止山寨独立假突破。\n\n可在工作台一键套用到 `candidate_portfolio_v3` 或 `quant_pure` 策略草案，并直接运行历史回放。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor-set",
+      "4h",
+      "breakout"
+    ],
+    "style": "breakout",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "close_4h",
+      "donchian_high_60_4h",
+      "btc_ret_14d_pct",
+      "donchian_low_60_4h"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "唐奇安突破 + BTC 逆势否决",
+    "description": "在 S4 突破基础上引入 BTC 宏观底线，防止山寨独立假突破。",
+    "rules": {
+      "long": [
+        {
+          "feature": "close_4h",
+          "op": ">",
+          "value": "donchian_high_60_4h"
+        },
+        {
+          "feature": "btc_ret_14d_pct",
+          "op": ">=",
+          "value": -2.0
+        }
+      ],
+      "short": [
+        {
+          "feature": "close_4h",
+          "op": "<",
+          "value": "donchian_low_60_4h"
+        },
+        {
+          "feature": "btc_ret_14d_pct",
+          "op": "<=",
+          "value": 2.0
+        }
+      ],
+      "stop_atr": 3.0,
+      "trail_atr": 3.5
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "8127cc97d708335d8013485eebd57507f84b85bae859638e70f83a8081c2f5c1"
+  }
+}

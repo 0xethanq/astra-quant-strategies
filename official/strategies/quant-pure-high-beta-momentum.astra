@@ -1,0 +1,107 @@
+{
+  "kind": "strategy",
+  "package_id": "astra-official/quant-pure-high-beta-momentum",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "纯量化高动量趋势加速（低频波段）",
+    "summary": "捕捉 14 日强动量叠加 3 日顺向延续的主升/主跌波段，4H 周期严格吊灯追踪。",
+    "description_md": "## 纯量化高动量趋势加速（低频波段）\n\n捕捉 14 日强动量叠加 3 日顺向延续的主升/主跌波段，4H 周期严格吊灯追踪。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "momentum",
+      "quant-pure",
+      "swing"
+    ],
+    "style": "trend",
+    "timeframe": "4h",
+    "risk_tier": "aggressive"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "ret_14d_pct",
+      "ret_3d_pct",
+      "ema21_4h",
+      "ema55_4h",
+      "rsi_4h"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "Quant Pure Momentum Acceleration",
+    "mode": "quant_pure",
+    "schema_version": "quant_pure",
+    "cadence_minutes": 120,
+    "exit_policy": "managed",
+    "counter_4h_policy": "strict_4h",
+    "veto_mode": "deterministic",
+    "rules": {
+      "long": [
+        {
+          "feature": "ret_14d_pct",
+          "op": ">=",
+          "value": 8.0
+        },
+        {
+          "feature": "ret_3d_pct",
+          "op": ">=",
+          "value": 1.0
+        },
+        {
+          "feature": "ema21_4h",
+          "op": ">",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "rsi_4h",
+          "op": "<=",
+          "value": 72.0
+        }
+      ],
+      "short": [
+        {
+          "feature": "ret_14d_pct",
+          "op": "<=",
+          "value": -8.0
+        },
+        {
+          "feature": "ret_3d_pct",
+          "op": "<=",
+          "value": -1.0
+        },
+        {
+          "feature": "ema21_4h",
+          "op": "<",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "rsi_4h",
+          "op": ">=",
+          "value": 28.0
+        }
+      ],
+      "stop_atr": 3.2,
+      "trail_atr": 4.0
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "89c68daa419217b425bfc3c0c7a649509040c1211254d7a928da6a112d8f4135"
+  }
+}

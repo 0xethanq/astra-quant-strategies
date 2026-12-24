@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://community.astraquant.top/schemas/astra-package.v1.schema.json",
+  "title": "AstraQuant Strategy Package (.astra v1.0)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "spec_version",
+    "kind",
+    "package_id",
+    "version",
+    "metadata",
+    "compatibility",
+    "payload"
+  ],
+  "properties": {
+    "format": { "const": "astra-package" },
+    "spec_version": { "const": "1.0" },
+    "kind": {
+      "type": "string",
+      "enum": ["strategy", "prompt", "factor", "factor_set", "council"]
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._/-]{1,95}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 240 },
+        "description_md": { "type": "string", "maxLength": 12000 },
+        "author": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "handle": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "display_name": { "type": "string", "minLength": 1, "maxLength": 80 },
+            "url": { "type": "string", "maxLength": 256 }
+          }
+        },
+        "license": { "type": "string", "maxLength": 40 },
+        "locale": { "type": "string", "enum": ["zh-CN", "en-US"] },
+        "tags": {
+          "type": "array",
+          "maxItems": 16,
+          "items": { "type": "string", "minLength": 1, "maxLength": 32 }
+        },
+        "style": {
+          "type": "string",
+          "enum": ["trend", "breakout", "mean_reversion", "range", "multi_factor", "discretionary", "custom"]
+        },
+        "timeframe": {
+          "type": "string",
+          "enum": ["15m", "30m", "1h", "2h", "4h", "multi"]
+        },
+        "risk_tier": {
+          "type": "string",
+          "enum": ["conservative", "balanced", "aggressive", "custom"]
+        },
+        "forked_from": { "type": ["string", "null"], "maxLength": 128 }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_client_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+        },
+        "venues": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["okx", "gate", "binance"] }
+        },
+        "required_features": {
+          "type": "array",
+          "maxItems": 32,
+          "items": { "$ref": "#/$defs/featureName" }
+        },
+        "required_playbooks": {
+          "type": "array",
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/playbookName" }
+        },
+        "requires_llm": { "type": "boolean" },
+        "requires_council": { "type": "boolean" }
+      }
+    },
+    "payload": { "type": "object" },
+    "evidence": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string", "enum": ["self_reported", "astra_replay_v1", "shadow_v1"] },
+        "disclaimer": { "type": "string", "maxLength": 240 },
+        "period": { "type": "object", "additionalProperties": { "type": "string" } },
+        "venue": { "type": ["string", "null"], "enum": ["okx", "gate", "binance", null] },
+        "symbols": { "type": "array", "maxItems": 32, "items": { "type": "string" } },
+        "cost_bps": { "type": ["number", "null"], "minimum": 0, "maximum": 500 },
+        "metrics": { "type": "object" }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "canonical_sha256": {
+          "type": "string",
+          "pattern": "^(|[a-f0-9]{64})$"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "strategy" } } },
+      "then": { "properties": { "payload": { "$ref": "#/$defs/strategyPayload" } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "prompt" } } },
+      "then": { "properties": { "payload": { "$ref": "#/$defs/promptPayload" } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "factor" } } },
+      "then": { "properties": { "payload": { "$ref": "#/$defs/factorPayload" } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "factor_set" } } },
+      "then": { "properties": { "payload": { "$ref": "#/$defs/factorSetPayload" } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "council" } } },
+      "then": { "properties": { "payload": { "$ref": "#/$defs/councilPayload" } } }
+    }
+  ],
+  "$defs": {
+    "featureName": {
+      "type": "string",
+      "enum": [
+        "close_4h",
+        "atr_4h_pct",
+        "rsi_4h",
+        "ema21_4h",
+        "ema55_4h",
+        "ret_3d_pct",
+        "ret_14d_pct",
+        "donchian_high_60_4h",
+        "donchian_low_60_4h",
+        "btc_ret_14d_pct"
+      ]
+    },
+    "playbookName": {
+      "type": "string",
+      "enum": [
+        "S4_DONCHIAN_BREAKOUT",
+        "S5_TREND_PULLBACK",
+        "CUSTOM_4H_RULES",
+        "shock_confirm_fade",
+        "shock_continuation",
+        "wide_range_repricing"
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feature", "op", "value"],
+      "properties": {
+        "feature": { "$ref": "#/$defs/featureName" },
+        "op": { "type": "string", "enum": [">", ">=", "<", "<="] },
+        "value": {
+          "oneOf": [
+            { "$ref": "#/$defs/featureName" },
+            { "type": "number" }
+          ]
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "long": { "type": "array", "maxItems": 12, "items": { "$ref": "#/$defs/condition" } },
+        "short": { "type": "array", "maxItems": 12, "items": { "$ref": "#/$defs/condition" } },
+        "stop_atr": { "type": "number", "minimum": 1, "maximum": 5 },
+        "trail_atr": { "type": "number", "minimum": 1, "maximum": 6 }
+      }
+    },
+    "factorPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "conditions"],
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "direction": { "type": "string", "enum": ["long", "short", "both"] },
+        "conditions": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "$ref": "#/$defs/condition" } },
+        "description": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "factorSetPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "rules"],
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "rules": { "$ref": "#/$defs/rules" }
+      }
+    },
+    "promptPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "editor_mode": { "type": "string", "enum": ["simple", "advanced"] },
+        "pipelines": { "type": "object" },
+        "simple_policy": { "type": ["object", "null"] },
+        "trading_system": { "type": "string", "maxLength": 40000 },
+        "trading_user": { "type": "string", "maxLength": 40000 },
+        "evolution_system": { "type": "string", "maxLength": 40000 },
+        "evolution_user": { "type": "string", "maxLength": 40000 },
+        "allowed_variables": { "type": "array", "maxItems": 64, "items": { "type": "string" } }
+      }
+    },
+    "councilRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prompt"],
+      "properties": {
+        "id": { "type": "string", "maxLength": 48 },
+        "name": { "type": "string", "maxLength": 60 },
+        "role_title": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 200 },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 20000 },
+        "weight": { "type": "number", "minimum": 0.05, "maximum": 1.0 },
+        "temperature": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "reasoning_effort": { "type": "string", "enum": ["none", "minimal", "low", "medium", "high"] },
+        "enabled": { "type": "boolean" },
+        "is_arbitrator": { "type": "boolean" },
+        "model_id": { "type": "string", "maxLength": 80 }
+      }
+    },
+    "councilPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["roles"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "consensus_mode": { "type": "string", "enum": ["cio", "majority", "unanimous", "weighted"] },
+        "timeout_seconds": { "type": "number", "minimum": 10, "maximum": 300 },
+        "max_cycle_budget_usd": { "type": "number", "minimum": 0, "maximum": 100 },
+        "max_cycle_tokens": { "type": "integer", "minimum": 0, "maximum": 2000000 },
+        "roles": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/$defs/councilRole" }
+        }
+      }
+    },
+    "strategyPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "mode"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "mode": { "type": "string", "enum": ["candidate_portfolio_v3", "quant_pure", "llm_portfolio_v2"] },
+        "schema_version": { "type": ["string", "null"], "enum": ["candidate_portfolio_v3", "quant_pure", "llm_portfolio_v2", null] },
+        "cadence_minutes": { "type": ["integer", "null"], "enum": [15, 30, 60, 120, 240, null] },
+        "exit_policy": { "type": ["string", "null"], "enum": ["chandelier", "managed", null] },
+        "entry_policy": { "type": "string", "enum": ["original", "trend_guard_v1"] },
+        "position_handoff": { "type": "string", "enum": ["isolate_legacy", "adopt_existing"] },
+        "counter_4h_policy": { "type": ["string", "null"], "enum": ["llm_decides", "strict_4h", null] },
+        "wakeup_policy": { "type": ["object", "null"] },
+        "rules": { "oneOf": [{ "$ref": "#/$defs/rules" }, { "type": "null" }] },
+        "prompt_mode": { "type": ["string", "null"], "enum": ["follow_baseline", "pinned", null] },
+        "prompt_instruction": { "type": ["string", "null"], "maxLength": 4000 },
+        "hypothesis": { "type": ["string", "null"], "maxLength": 500 },
+        "playbook_overrides": {
+          "type": ["object", "null"],
+          "additionalProperties": { "type": "string", "enum": ["active", "canary", "shadow_only", "disabled"] }
+        },
+        "allow_experimental_playbooks": { "type": "boolean" },
+        "include_range_repricing": { "type": "boolean" },
+        "dynamic_weight_enabled": { "type": "boolean" },
+        "veto_mode": { "type": "string", "enum": ["llm_veto", "council_veto", "deterministic"] },
+        "council_enabled": { "type": "boolean" },
+        "embedded_prompt": { "oneOf": [{ "$ref": "#/$defs/promptPayload" }, { "type": "null" }] },
+        "embedded_council": { "oneOf": [{ "$ref": "#/$defs/councilPayload" }, { "type": "null" }] },
+        "advisory_risk": {
+          "type": ["object", "null"],
+          "additionalProperties": { "type": "number" }
+        }
+      }
+    }
+  }
+}

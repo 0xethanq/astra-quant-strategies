@@ -1,0 +1,56 @@
+{
+  "kind": "factor",
+  "package_id": "astra-official/factor-btc-macro-bull-guard",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "BTC 14日宏观多头护航",
+    "summary": "要求 BTC 14 日未出现深度下跌，保护多头顺大盘。",
+    "description_md": "## BTC 14日宏观多头护航\n\n要求 BTC 14 日未出现深度下跌，保护多头顺大盘。\n\n可在 AstraQuant 策略工作台「因子与规则积木库」中直接组合到任意策略的做多/做空条件。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor",
+      "4h",
+      "long"
+    ],
+    "style": "multi_factor",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "btc_ret_14d_pct"
+    ],
+    "required_playbooks": [],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "BTC 14日宏观多头护航",
+    "direction": "long",
+    "conditions": [
+      {
+        "feature": "btc_ret_14d_pct",
+        "op": ">=",
+        "value": -3.0
+      }
+    ],
+    "description": "要求 BTC 14 日未出现深度下跌，保护多头顺大盘。"
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "fa42879b8635a6e5e8f1ebb52857b0045ca4446e9e4a72af6b100a10a3d01ab8"
+  }
+}

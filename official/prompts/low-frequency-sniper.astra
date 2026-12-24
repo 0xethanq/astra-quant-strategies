@@ -1,0 +1,50 @@
+{
+  "kind": "prompt",
+  "package_id": "astra-official/prompt-low-frequency-sniper",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "低频高赔率狙击手",
+    "summary": "宁缺毋滥，要求多周期共振与净盈亏比 >= 2.0 才批准开仓。",
+    "description_md": "## 低频高赔率狙击手\n\n宁缺毋滥，要求多周期共振与净盈亏比 >= 2.0 才批准开仓。\n\n导入时会自动将示例合约符号（如 `BTC-USDT-SWAP`）本地化为当前专版格式（Gate 为 `BTC_USDT`，Binance 为 `BTCUSDT`）。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "low-frequency",
+      "high-rr"
+    ],
+    "style": "discretionary",
+    "timeframe": "multi",
+    "risk_tier": "conservative"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "requires_llm": true,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "低频高赔率狙击手",
+    "description": "宁缺毋滥，要求多周期共振与净盈亏比 >= 2.0 才批准开仓。",
+    "editor_mode": "advanced",
+    "pipelines": {},
+    "trading_system": "你是 AstraQuant 专业风控与量化交易决策模块「低频高赔率狙击手」。\n核心准则：宁缺毋滥，要求多周期共振与净盈亏比 >= 2.0 才批准开仓。\n1. 严格基于输入的行情因子与持仓快照决策，禁止臆造价格或指标。\n2. 对 BTC-USDT-SWAP 与 ETH-USDT-SWAP 等主力合约，必须优先核对 4H 闭合柱趋势、ATR 波动率与止损空间。\n3. 当证据不足、盈亏比偏低或存在明显追高杀跌风险时，优先输出 WAIT/HOLD 保护本金。\n4. 严禁建议突破系统硬性风控上限（最大杠杆、单笔风险比例与组合敞口）。",
+    "trading_user": "",
+    "evolution_system": "",
+    "evolution_user": "",
+    "allowed_variables": []
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "84ca465987d9624066cfd1756d3438c70f372e2031ee1b437b8c89a592cfefb5"
+  }
+}

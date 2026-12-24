@@ -1,0 +1,113 @@
+{
+  "kind": "factor_set",
+  "package_id": "astra-official/fset-ultra-conservative-trend",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "超保守大趋势低频组合",
+    "summary": "叠加高动量门槛、温和波动率与严格 BTC 共振，显著降低换手。",
+    "description_md": "## 超保守大趋势低频组合\n\n叠加高动量门槛、温和波动率与严格 BTC 共振，显著降低换手。\n\n可在工作台一键套用到 `candidate_portfolio_v3` 或 `quant_pure` 策略草案，并直接运行历史回放。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor-set",
+      "4h",
+      "trend"
+    ],
+    "style": "trend",
+    "timeframe": "4h",
+    "risk_tier": "conservative"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "ema21_4h",
+      "ema55_4h",
+      "ret_14d_pct",
+      "btc_ret_14d_pct",
+      "atr_4h_pct",
+      "rsi_4h"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "超保守大趋势低频组合",
+    "description": "叠加高动量门槛、温和波动率与严格 BTC 共振，显著降低换手。",
+    "rules": {
+      "long": [
+        {
+          "feature": "ema21_4h",
+          "op": ">",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "ret_14d_pct",
+          "op": ">=",
+          "value": 6.0
+        },
+        {
+          "feature": "btc_ret_14d_pct",
+          "op": ">=",
+          "value": 2.0
+        },
+        {
+          "feature": "atr_4h_pct",
+          "op": "<=",
+          "value": 3.5
+        },
+        {
+          "feature": "rsi_4h",
+          "op": "<=",
+          "value": 58.0
+        }
+      ],
+      "short": [
+        {
+          "feature": "ema21_4h",
+          "op": "<",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "ret_14d_pct",
+          "op": "<=",
+          "value": -6.0
+        },
+        {
+          "feature": "btc_ret_14d_pct",
+          "op": "<=",
+          "value": -2.0
+        },
+        {
+          "feature": "atr_4h_pct",
+          "op": "<=",
+          "value": 3.5
+        },
+        {
+          "feature": "rsi_4h",
+          "op": ">=",
+          "value": 42.0
+        }
+      ],
+      "stop_atr": 3.0,
+      "trail_atr": 3.8
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "bc673097001c5a6e52939305296e531d6aa6c8ec68da882bab9558cfb15be9f4"
+  }
+}

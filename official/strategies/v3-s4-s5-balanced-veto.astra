@@ -1,0 +1,68 @@
+{
+  "kind": "strategy",
+  "package_id": "astra-official/v3-s4-s5-balanced-veto",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "V3 双引擎顺势 + AI 风险否决（均衡官方版）",
+    "summary": "默认 S4 突破 + S5 顺势回撤候选池，由 AI 担任风险否决官过滤追高与流动性陷阱。",
+    "description_md": "## V3 双引擎顺势 + AI 风险否决（均衡官方版）\n\n默认 S4 突破 + S5 顺势回撤候选池，由 AI 担任风险否决官过滤追高与流动性陷阱。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "v3",
+      "official",
+      "s4",
+      "s5",
+      "llm-veto"
+    ],
+    "style": "trend",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [],
+    "required_playbooks": [
+      "S4_DONCHIAN_BREAKOUT",
+      "S5_TREND_PULLBACK"
+    ],
+    "requires_llm": true,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "V3 Dual-Engine AI Veto (Balanced)",
+    "mode": "candidate_portfolio_v3",
+    "schema_version": "candidate_portfolio_v3",
+    "cadence_minutes": 60,
+    "exit_policy": "managed",
+    "counter_4h_policy": "strict_4h",
+    "veto_mode": "llm_veto",
+    "council_enabled": false,
+    "hypothesis": "Quant candidate pool handles entry geometry; LLM focuses strictly on tail-risk and regime veto.",
+    "prompt_instruction": "Focus on rejecting crowded chase entries when 4H RSI is extreme or BTC macro trend diverges sharply from altcoin setups.",
+    "playbook_overrides": {
+      "S4_DONCHIAN_BREAKOUT": "active",
+      "S5_TREND_PULLBACK": "active"
+    },
+    "advisory_risk": {
+      "ASTRA_MAX_LEVERAGE": 4.0,
+      "ASTRA_RISK_PER_TRADE_RATIO": 0.015,
+      "ASTRA_MIN_RISK_REWARD": 1.6
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "3b3778fdac18845a548bca832d48005c8d03c7d5fb3a6fb7af3bc7af51b7a938"
+  }
+}

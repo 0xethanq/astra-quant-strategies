@@ -1,0 +1,56 @@
+{
+  "kind": "factor",
+  "package_id": "astra-official/factor-rsi-4h-pullback-reset",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "4H RSI 回调复位滤网",
+    "summary": "限制多头仅在 4H RSI 回落至 45 以下入场，防止高位追涨。",
+    "description_md": "## 4H RSI 回调复位滤网\n\n限制多头仅在 4H RSI 回落至 45 以下入场，防止高位追涨。\n\n可在 AstraQuant 策略工作台「因子与规则积木库」中直接组合到任意策略的做多/做空条件。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor",
+      "4h",
+      "long"
+    ],
+    "style": "multi_factor",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "rsi_4h"
+    ],
+    "required_playbooks": [],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "4H RSI 回调复位滤网",
+    "direction": "long",
+    "conditions": [
+      {
+        "feature": "rsi_4h",
+        "op": "<=",
+        "value": 45.0
+      }
+    ],
+    "description": "限制多头仅在 4H RSI 回落至 45 以下入场，防止高位追涨。"
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "fecbba4265d6cfa8a72d7ff42cba11e48bf915f70d74d329eb0c46483d627fe7"
+  }
+}

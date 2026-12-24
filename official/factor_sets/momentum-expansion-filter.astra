@@ -1,0 +1,101 @@
+{
+  "kind": "factor_set",
+  "package_id": "astra-official/fset-momentum-expansion-filter",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "动量加速 + 波动率走廊",
+    "summary": "要求 4H ATR 处于 1.0%~4.5% 活跃走廊，剔除死水盘与失控盘。",
+    "description_md": "## 动量加速 + 波动率走廊\n\n要求 4H ATR 处于 1.0%~4.5% 活跃走廊，剔除死水盘与失控盘。\n\n可在工作台一键套用到 `candidate_portfolio_v3` 或 `quant_pure` 策略草案，并直接运行历史回放。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "factor-set",
+      "4h",
+      "multi_factor"
+    ],
+    "style": "multi_factor",
+    "timeframe": "4h",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "ret_14d_pct",
+      "atr_4h_pct",
+      "ema21_4h",
+      "ema55_4h"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "动量加速 + 波动率走廊",
+    "description": "要求 4H ATR 处于 1.0%~4.5% 活跃走廊，剔除死水盘与失控盘。",
+    "rules": {
+      "long": [
+        {
+          "feature": "ret_14d_pct",
+          "op": ">=",
+          "value": 5.0
+        },
+        {
+          "feature": "atr_4h_pct",
+          "op": ">=",
+          "value": 1.0
+        },
+        {
+          "feature": "atr_4h_pct",
+          "op": "<=",
+          "value": 4.5
+        },
+        {
+          "feature": "ema21_4h",
+          "op": ">",
+          "value": "ema55_4h"
+        }
+      ],
+      "short": [
+        {
+          "feature": "ret_14d_pct",
+          "op": "<=",
+          "value": -5.0
+        },
+        {
+          "feature": "atr_4h_pct",
+          "op": ">=",
+          "value": 1.0
+        },
+        {
+          "feature": "atr_4h_pct",
+          "op": "<=",
+          "value": 4.5
+        },
+        {
+          "feature": "ema21_4h",
+          "op": "<",
+          "value": "ema55_4h"
+        }
+      ],
+      "stop_atr": 2.6,
+      "trail_atr": 3.4
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "a94ff6297cb0a2be5cf089a37e0f87b38167221f14fd1f9fea6f33f6d89282dc"
+  }
+}

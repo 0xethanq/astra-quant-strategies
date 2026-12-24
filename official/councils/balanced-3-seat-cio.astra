@@ -1,0 +1,88 @@
+{
+  "kind": "council",
+  "package_id": "astra-official/council-balanced-3-seat-cio",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "均衡三席位投委会（趋势 / 动量 / CIO 仲裁）",
+    "summary": "经典三席位协作结构：趋势派、反追高动量派与 CIO 首席风险仲裁官。",
+    "description_md": "## 均衡三席位投委会（趋势 / 动量 / CIO 仲裁）\n\n经典三席位协作结构：趋势派、反追高动量派与 CIO 首席风险仲裁官。\n\n导入后席位模型绑定默认清空并跟随本机主脑模型，可按需在投委会页签单独指定。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "council",
+      "cio",
+      "multi-agent"
+    ],
+    "style": "discretionary",
+    "timeframe": "multi",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "requires_llm": true,
+    "requires_council": true
+  },
+  "payload": {
+    "enabled": true,
+    "consensus_mode": "cio",
+    "timeout_seconds": 60.0,
+    "max_cycle_budget_usd": 0.0,
+    "max_cycle_tokens": 0,
+    "roles": {
+      "trader_trend": {
+        "id": "trader_trend",
+        "name": "趋势结构官",
+        "role_title": "Trend Analyst",
+        "description": "评估 4H 主趋势与通道突破有效性",
+        "weight": 0.35,
+        "temperature": 0.2,
+        "reasoning_effort": "medium",
+        "enabled": true,
+        "is_arbitrator": false,
+        "model_id": "",
+        "prompt": "你负责评估 4H 趋势方向与通道结构有效性。顺势且空间充足时给与支持，逆势或结构混乱时坚决反对。"
+      },
+      "trader_risk": {
+        "id": "trader_risk",
+        "name": "风控反方审官",
+        "role_title": "Risk Skeptic",
+        "description": "专门挑刺追高、波动失真与相关性堆叠风险",
+        "weight": 0.35,
+        "temperature": 0.15,
+        "reasoning_effort": "medium",
+        "enabled": true,
+        "is_arbitrator": false,
+        "model_id": "",
+        "prompt": "你是红队风险官，专门寻找不该开仓的反证：RSI 过热、ATR 异常放大、盈亏比不足或同向相关性过高。"
+      },
+      "cio": {
+        "id": "cio",
+        "name": "首席投资官 CIO",
+        "role_title": "Chief Investment Officer",
+        "description": "综合正反论据做最终裁决",
+        "weight": 0.3,
+        "temperature": 0.15,
+        "reasoning_effort": "medium",
+        "enabled": true,
+        "is_arbitrator": true,
+        "model_id": "",
+        "prompt": "综合趋势官与风控反方意见，仅当反方风险均可控且净盈亏比达标时放行，否则果断维持观望。"
+      }
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "d3cd9d48fe00576509f9eed3a85f801058210fb94b7239eab3b6b38cc84f4d77"
+  }
+}
