@@ -1,11 +1,11 @@
 {
   "kind": "strategy",
   "package_id": "astra-official/quant-pure-high-beta-momentum",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "metadata": {
-    "name": "纯量化高动量趋势加速（低频波段）",
+    "name": "高动量套件 · 趋势加速",
     "summary": "捕捉 14 日强动量叠加 3 日顺向延续的主升/主跌波段，4H 周期严格吊灯追踪。",
-    "description_md": "## 纯量化高动量趋势加速（低频波段）\n\n捕捉 14 日强动量叠加 3 日顺向延续的主升/主跌波段，4H 周期严格吊灯追踪。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
+    "description_md": "## 高动量套件 · 趋势加速\n\n捕捉 14 日强动量叠加 3 日顺向延续的主升/主跌波段，4H 周期严格吊灯追踪。\n\n### 使用条件与局限\n无需模型，使用多周期动量确认。快速反转时可能回吐浮盈，先在模拟盘检查追踪止损。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
     "author": {
       "handle": "astraquant-official",
       "display_name": "AstraQuant Team",
@@ -102,6 +102,6 @@
   "format": "astra-package",
   "spec_version": "1.0",
   "integrity": {
-    "canonical_sha256": "89c68daa419217b425bfc3c0c7a649509040c1211254d7a928da6a112d8f4135"
+    "canonical_sha256": "db42b696fa434a8be8595cd855183969814355a077ff37cc0c8f518089fc6e43"
   }
 }

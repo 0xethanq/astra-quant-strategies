@@ -157,7 +157,11 @@
         "ret_14d_pct",
         "donchian_high_60_4h",
         "donchian_low_60_4h",
-        "btc_ret_14d_pct"
+        "btc_ret_14d_pct",
+        "adx_4h",
+        "bb_width_4h_pct",
+        "vol_ratio_4h",
+        "ema_spread_4h_pct"
       ]
     },
     "playbookName": {
@@ -168,7 +172,8 @@
         "CUSTOM_4H_RULES",
         "shock_confirm_fade",
         "shock_continuation",
-        "wide_range_repricing"
+        "wide_range_repricing",
+        "trend_reclaim_15m"
       ]
     },
     "condition": {
@@ -260,7 +265,7 @@
       "required": ["roles"],
       "properties": {
         "enabled": { "type": "boolean" },
-        "consensus_mode": { "type": "string", "enum": ["cio", "majority", "unanimous", "weighted"] },
+        "consensus_mode": { "type": "string", "enum": ["cio", "majority", "unanimous", "weighted", "standard", "cross_examination", "debate"] },
         "timeout_seconds": { "type": "number", "minimum": 10, "maximum": 300 },
         "max_cycle_budget_usd": { "type": "number", "minimum": 0, "maximum": 100 },
         "max_cycle_tokens": { "type": "integer", "minimum": 0, "maximum": 2000000 },

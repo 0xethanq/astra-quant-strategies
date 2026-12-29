@@ -91,6 +91,13 @@ class ValidatePackageTest(unittest.TestCase):
         errs = validate_package_dict(bad)
         self.assertTrue(any("quant_pure" in e for e in errs))
 
+    def test_suite_must_strip_embedded_model_bindings(self):
+        pkg = _valid_strategy()
+        pkg["payload"].update(mode="candidate_portfolio_v3", schema_version="candidate_portfolio_v3",
+                              embedded_council={"roles": {"cio": {"prompt": "Review.", "model_id": "private"}}})
+        pkg["integrity"]["canonical_sha256"] = compute_canonical_sha256(pkg)
+        self.assertTrue(any("model_id" in e for e in validate_package_dict(pkg)))
+
     def test_council_with_non_empty_model_id_rejected(self):
         council = {
             "format": PACKAGE_FORMAT,

@@ -1,0 +1,83 @@
+{
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "kind": "strategy",
+  "package_id": "astra-official/trend-reclaim-15m",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "短线回踩套件 · 15 分钟",
+    "summary": "4 小时均线定方向，15 分钟放量重回均价趋势侧。AI 复核入场，默认半权重。",
+    "description_md": "## 短线回踩套件\n\n4 小时均线给出方向，15 分钟收盘放量收复 VWAP 后交由 AI 复核。\n\n### 使用条件与局限\n需要交易模型和 15 分钟行情。信号在下一根收盘时失效，延迟、点差和滑点可能导致跳过入场。建议先在模拟环境检查决策记录。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "VWAP",
+      "EMA",
+      "ATR",
+      "15m"
+    ],
+    "style": "multi_factor",
+    "timeframe": "15m",
+    "risk_tier": "balanced"
+  },
+  "compatibility": {
+    "min_client_version": "1.5.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "ema21_4h",
+      "ema55_4h"
+    ],
+    "required_playbooks": [
+      "trend_reclaim_15m"
+    ],
+    "requires_llm": true,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "顺势回踩 · 15 分钟",
+    "mode": "candidate_portfolio_v3",
+    "schema_version": "candidate_portfolio_v3",
+    "cadence_minutes": 15,
+    "exit_policy": "managed",
+    "entry_policy": "original",
+    "position_handoff": "isolate_legacy",
+    "counter_4h_policy": "strict_4h",
+    "prompt_instruction": "仅审查 trend_reclaim_15m。4 小时 EMA21 高于 EMA55 只做多，低于只做空。vwap_20 是信号前 20 根的成交量加权典型价。多头须 previous_close 不高于均价、close_15m 与现价均站上均价，空头反向。volume_ratio_15m 至少 1.2，close_strength 是顺交易方向的收盘位置，至少 0.65。方向冲突、收复失败或价格越过止损则 VETO。结合 spread_bps、atr_15m、净盈亏比判断剩余空间，拒绝追价。若结构成立但有明确资金费率逆风或 BTC 同期大幅逆向，考虑 REDUCE；只有 14 日数据时不得推断 BTC 当下走势。无实质反证时 APPROVE。持仓复核以实际失效证据为准，3 小时为观察周期，不是强制平仓时间。理由引用关键数值，说明哪个条件最影响裁决。",
+    "hypothesis": "趋势回调后等待放量收复近 20 根均价。预期持仓约 3 小时，按止损、目标和持仓管理退出。",
+    "playbook_overrides": {
+      "trend_reclaim_15m": "canary",
+      "S4_DONCHIAN_BREAKOUT": "disabled",
+      "S5_TREND_PULLBACK": "disabled",
+      "CUSTOM_4H_RULES": "disabled",
+      "shock_confirm_fade": "disabled",
+      "shock_continuation": "disabled",
+      "wide_range_repricing": "disabled"
+    },
+    "allow_experimental_playbooks": false,
+    "include_range_repricing": false,
+    "dynamic_weight_enabled": false,
+    "veto_mode": "llm_veto",
+    "council_enabled": false,
+    "advisory_risk": {
+      "ASTRA_MAX_LEVERAGE": 3,
+      "ASTRA_MIN_RISK_REWARD": 1.6,
+      "ASTRA_MID_CONF_THRESHOLD": 78,
+      "ASTRA_HIGH_CONF_THRESHOLD": 88,
+      "ASTRA_RISK_PER_TRADE_RATIO": 0.005,
+      "ASTRA_MAX_CONCURRENT_POSITIONS": 2,
+      "ASTRA_MAX_SAME_DIRECTION_POSITIONS": 1
+    }
+  },
+  "integrity": {
+    "canonical_sha256": "f52be298e5d996b8e744b6ee89489f7bc2a132dc0356b01f73283275e9fcfebb"
+  }
+}

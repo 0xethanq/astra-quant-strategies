@@ -13,7 +13,7 @@ Works seamlessly across all three AstraQuant single-venue editions:
 - `tools/validate_package.py` — Standalone static validator (schema compliance, canonical SHA-256 integrity, fail-closed secret scanner, closed-bar feature & playbook whitelist).
 - `tools/build_catalog_index.py` — Generates `catalog/index.json` for community sync and offline inspection.
 - `official/` — Curated, compatibility-verified official seed assets:
-  - `official/strategies/` (8 complete strategies)
+  - `official/strategies/` (10 complete strategy suites)
   - `official/prompts/` (20 AI trading & veto prompt templates)
   - `official/factors/` (10 closed-bar 4H factor blocks)
   - `official/factor_sets/` (12 reusable 4H factor rule sets)

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "counts": {
-    "total_packages": 53,
-    "strategies": 8,
+    "total_packages": 55,
+    "strategies": 10,
     "prompts": 20,
     "factors": 10,
     "factor_sets": 12,
@@ -1435,9 +1435,9 @@
     {
       "package_id": "astra-official/llm-v2-discretionary-swing",
       "kind": "strategy",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "official/strategies/llm-v2-discretionary-swing.astra",
-      "name": "AI 自主波段组合决策（LLM Portfolio V2）",
+      "name": "AI 自主交易套件 · 波段组合",
       "summary": "经典全自主 AI 组合规划模式，适合搭配定制交易员提示词与新闻事件唤醒。",
       "author": {
         "handle": "astraquant-official",
@@ -1461,15 +1461,48 @@
       "mode": "llm_portfolio_v2",
       "veto_mode": "llm_veto",
       "requires_llm": true,
-      "canonical_sha256": "e7b24f30708b00ef3f7d993e37ff1cc49b825527450f64cbec91511890fabb8e",
+      "canonical_sha256": "8f3ec6242b2d4b5bc70d02c3481bf799d701b9de383329f413eb4152fad5c46a",
+      "is_official": true
+    },
+    {
+      "package_id": "astra-official/quant-momentum-breakout",
+      "kind": "strategy",
+      "version": "1.0.0",
+      "path": "official/strategies/quant-momentum-breakout.astra",
+      "name": "高动量突破套件 · 4 小时",
+      "summary": "在高动量趋势条件上增加 60 根唐奇安通道突破确认，同时检查均线排列与 RSI。",
+      "author": {
+        "handle": "astraquant-official",
+        "display_name": "AstraQuant Team",
+        "url": "https://community.astraquant.top/u/astraquant-official"
+      },
+      "style": "breakout",
+      "timeframe": "4h",
+      "risk_tier": "aggressive",
+      "tags": [
+        "momentum",
+        "donchian",
+        "quant-pure",
+        "4h"
+      ],
+      "venues": [
+        "okx",
+        "gate",
+        "binance"
+      ],
+      "min_client_version": "1.1.0",
+      "mode": "quant_pure",
+      "veto_mode": "deterministic",
+      "requires_llm": false,
+      "canonical_sha256": "b4204feee8eee52a67557d63ef91f40ac8f61e1b169102d9a070f787b8c27101",
       "is_official": true
     },
     {
       "package_id": "astra-official/quant-pure-donchian-breakout",
       "kind": "strategy",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "official/strategies/quant-pure-donchian-breakout.astra",
-      "name": "纯量化 4H 唐奇安突破（零 Token 确定性）",
+      "name": "纯量化套件 · 唐奇安通道突破",
       "summary": "100% 确定性 4H 收盘突破 60 根唐奇安通道 + 14 日动量确认，无需 LLM API 费用。",
       "author": {
         "handle": "astraquant-official",
@@ -1494,15 +1527,15 @@
       "mode": "quant_pure",
       "veto_mode": "deterministic",
       "requires_llm": false,
-      "canonical_sha256": "824c90913024e175488ed68889c9e394bf7a353de35eb8f705a23f6287796ffe",
+      "canonical_sha256": "8de6c74929f2bc2c680a0ebf4bfaeb8e2041f68471492872f54048fff4d3879a",
       "is_official": true
     },
     {
       "package_id": "astra-official/quant-pure-ema-rsi-pullback",
       "kind": "strategy",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "official/strategies/quant-pure-ema-rsi-pullback.astra",
-      "name": "纯量化 EMA21/55 顺势回调复位",
+      "name": "稳健趋势套件 · EMA 回调",
       "summary": "多空对称 EMA21/55 趋势排列叠加 3 日逆向回撤与 RSI 复位，严格受 BTC 14 日宏观趋势过滤。",
       "author": {
         "handle": "astraquant-official",
@@ -1527,15 +1560,15 @@
       "mode": "quant_pure",
       "veto_mode": "deterministic",
       "requires_llm": false,
-      "canonical_sha256": "dd3169bbbb142e6630a4ba8f813da000ffc0f93af0e8647dd9b87ebca1be3c89",
+      "canonical_sha256": "be446f7ec1394acded6f8a6a6960a95e5141626f3c11c4294375d8cd2abed436",
       "is_official": true
     },
     {
       "package_id": "astra-official/quant-pure-high-beta-momentum",
       "kind": "strategy",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "official/strategies/quant-pure-high-beta-momentum.astra",
-      "name": "纯量化高动量趋势加速（低频波段）",
+      "name": "高动量套件 · 趋势加速",
       "summary": "捕捉 14 日强动量叠加 3 日顺向延续的主升/主跌波段，4H 周期严格吊灯追踪。",
       "author": {
         "handle": "astraquant-official",
@@ -1559,7 +1592,40 @@
       "mode": "quant_pure",
       "veto_mode": "deterministic",
       "requires_llm": false,
-      "canonical_sha256": "89c68daa419217b425bfc3c0c7a649509040c1211254d7a928da6a112d8f4135",
+      "canonical_sha256": "db42b696fa434a8be8595cd855183969814355a077ff37cc0c8f518089fc6e43",
+      "is_official": true
+    },
+    {
+      "package_id": "astra-official/trend-reclaim-15m",
+      "kind": "strategy",
+      "version": "1.0.0",
+      "path": "official/strategies/trend-reclaim-15m.astra",
+      "name": "短线回踩套件 · 15 分钟",
+      "summary": "4 小时均线定方向，15 分钟放量重回均价趋势侧。AI 复核入场，默认半权重。",
+      "author": {
+        "handle": "astraquant-official",
+        "display_name": "AstraQuant Team",
+        "url": "https://community.astraquant.top/u/astraquant-official"
+      },
+      "style": "multi_factor",
+      "timeframe": "15m",
+      "risk_tier": "balanced",
+      "tags": [
+        "VWAP",
+        "EMA",
+        "ATR",
+        "15m"
+      ],
+      "venues": [
+        "okx",
+        "gate",
+        "binance"
+      ],
+      "min_client_version": "1.5.0",
+      "mode": "candidate_portfolio_v3",
+      "veto_mode": "llm_veto",
+      "requires_llm": true,
+      "canonical_sha256": "f52be298e5d996b8e744b6ee89489f7bc2a132dc0356b01f73283275e9fcfebb",
       "is_official": true
     },
     {
@@ -1597,9 +1663,9 @@
     {
       "package_id": "astra-official/v3-council-conservative-guardian",
       "kind": "strategy",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "official/strategies/v3-council-conservative-guardian.astra",
-      "name": "V3 多模型投委会否决（保守防守版）",
+      "name": "多模型投委会套件 · 风险否决",
       "summary": "由多角色投委会对 4H 候选机会进行二次会审，仅高共识、低波动失真标的放行。",
       "author": {
         "handle": "astraquant-official",
@@ -1624,7 +1690,7 @@
       "mode": "candidate_portfolio_v3",
       "veto_mode": "council_veto",
       "requires_llm": true,
-      "canonical_sha256": "154d037bac1eee781ba8447c2b30d205aa5142f4238161c9bae22f47b03236a7",
+      "canonical_sha256": "e98c055ca11ea3dcbf94ffe294ea854bea0c2bbd5694ce8a03fef308e5bc14eb",
       "is_official": true
     },
     {

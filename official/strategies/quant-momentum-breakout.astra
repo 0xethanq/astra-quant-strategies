@@ -1,0 +1,121 @@
+{
+  "kind": "strategy",
+  "package_id": "astra-official/quant-momentum-breakout",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "高动量突破套件 · 4 小时",
+    "summary": "在高动量趋势条件上增加 60 根唐奇安通道突破确认，同时检查均线排列与 RSI。",
+    "description_md": "## 高动量突破套件\n\n将高动量趋势加速与唐奇安通道突破两个官方规则组合。多空对称，使用 4 小时收盘数据，无需 AI。\n\n### 使用条件与局限\n适用于研究趋势延续。组合条件会减少信号，假突破和快速反转仍会造成损失。使用本机风控，导入后请先在历史回放和模拟盘核对信号、费用及滑点。",
+    "author": {
+      "handle": "astraquant-official",
+      "display_name": "AstraQuant Team",
+      "url": "https://community.astraquant.top/u/astraquant-official"
+    },
+    "license": "CC-BY-4.0",
+    "locale": "zh-CN",
+    "tags": [
+      "momentum",
+      "donchian",
+      "quant-pure",
+      "4h"
+    ],
+    "style": "breakout",
+    "timeframe": "4h",
+    "risk_tier": "aggressive"
+  },
+  "compatibility": {
+    "min_client_version": "1.1.0",
+    "venues": [
+      "okx",
+      "gate",
+      "binance"
+    ],
+    "required_features": [
+      "close_4h",
+      "donchian_high_60_4h",
+      "donchian_low_60_4h",
+      "ema21_4h",
+      "ema55_4h",
+      "ret_14d_pct",
+      "ret_3d_pct",
+      "rsi_4h"
+    ],
+    "required_playbooks": [
+      "CUSTOM_4H_RULES"
+    ],
+    "requires_llm": false,
+    "requires_council": false
+  },
+  "payload": {
+    "name": "Quant Momentum Breakout",
+    "mode": "quant_pure",
+    "schema_version": "quant_pure",
+    "cadence_minutes": 120,
+    "exit_policy": "managed",
+    "counter_4h_policy": "strict_4h",
+    "veto_mode": "deterministic",
+    "rules": {
+      "long": [
+        {
+          "feature": "close_4h",
+          "op": ">",
+          "value": "donchian_high_60_4h"
+        },
+        {
+          "feature": "ret_14d_pct",
+          "op": ">=",
+          "value": 8.0
+        },
+        {
+          "feature": "ret_3d_pct",
+          "op": ">=",
+          "value": 1.0
+        },
+        {
+          "feature": "ema21_4h",
+          "op": ">",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "rsi_4h",
+          "op": "<=",
+          "value": 72.0
+        }
+      ],
+      "short": [
+        {
+          "feature": "close_4h",
+          "op": "<",
+          "value": "donchian_low_60_4h"
+        },
+        {
+          "feature": "ret_14d_pct",
+          "op": "<=",
+          "value": -8.0
+        },
+        {
+          "feature": "ret_3d_pct",
+          "op": "<=",
+          "value": -1.0
+        },
+        {
+          "feature": "ema21_4h",
+          "op": "<",
+          "value": "ema55_4h"
+        },
+        {
+          "feature": "rsi_4h",
+          "op": ">=",
+          "value": 28.0
+        }
+      ],
+      "stop_atr": 3.2,
+      "trail_atr": 4.0
+    }
+  },
+  "format": "astra-package",
+  "spec_version": "1.0",
+  "integrity": {
+    "canonical_sha256": "b4204feee8eee52a67557d63ef91f40ac8f61e1b169102d9a070f787b8c27101"
+  }
+}

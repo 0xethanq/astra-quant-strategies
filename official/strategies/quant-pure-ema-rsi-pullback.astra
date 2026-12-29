@@ -1,11 +1,11 @@
 {
   "kind": "strategy",
   "package_id": "astra-official/quant-pure-ema-rsi-pullback",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "metadata": {
-    "name": "纯量化 EMA21/55 顺势回调复位",
+    "name": "稳健趋势套件 · EMA 回调",
     "summary": "多空对称 EMA21/55 趋势排列叠加 3 日逆向回撤与 RSI 复位，严格受 BTC 14 日宏观趋势过滤。",
-    "description_md": "## 纯量化 EMA21/55 顺势回调复位\n\n多空对称 EMA21/55 趋势排列叠加 3 日逆向回撤与 RSI 复位，严格受 BTC 14 日宏观趋势过滤。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
+    "description_md": "## 稳健趋势套件 · EMA 回调\n\n多空对称 EMA21/55 趋势排列叠加 3 日逆向回撤与 RSI 复位，严格受 BTC 14 日宏观趋势过滤。\n\n### 使用条件与局限\n仅使用 4 小时收盘数据，无需模型。趋势急转时均线可能滞后，回放时检查连续止损。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
     "author": {
       "handle": "astraquant-official",
       "display_name": "AstraQuant Team",
@@ -118,6 +118,6 @@
   "format": "astra-package",
   "spec_version": "1.0",
   "integrity": {
-    "canonical_sha256": "dd3169bbbb142e6630a4ba8f813da000ffc0f93af0e8647dd9b87ebca1be3c89"
+    "canonical_sha256": "be446f7ec1394acded6f8a6a6960a95e5141626f3c11c4294375d8cd2abed436"
   }
 }

@@ -32,6 +32,10 @@ ALLOWED_FEATURES = frozenset({
     "donchian_high_60_4h",
     "donchian_low_60_4h",
     "btc_ret_14d_pct",
+    "adx_4h",
+    "bb_width_4h_pct",
+    "vol_ratio_4h",
+    "ema_spread_4h_pct",
 })
 ALLOWED_PLAYBOOKS = frozenset({
     "S4_DONCHIAN_BREAKOUT",
@@ -40,6 +44,7 @@ ALLOWED_PLAYBOOKS = frozenset({
     "shock_confirm_fade",
     "shock_continuation",
     "wide_range_repricing",
+    "trend_reclaim_15m",
 })
 ALLOWED_OPS = frozenset({">", ">=", "<", "<="})
 ALLOWED_MODES = frozenset({"candidate_portfolio_v3", "quant_pure", "llm_portfolio_v2"})
@@ -219,15 +224,17 @@ def validate_package_dict(pkg: Any, *, require_sha: bool = True) -> list[str]:
     elif kind == "prompt":
         if not str(payload.get("name") or "").strip():
             errors.append("prompt payload.name is required")
-    elif kind == "council":
-        roles = payload.get("roles")
+
+    if isinstance(payload, dict) and (kind == "council" or (kind == "strategy" and payload.get("embedded_council") is not None)):
+        council = payload if kind == "council" else payload["embedded_council"]
+        roles = council.get("roles") if isinstance(council, dict) else None
         if not isinstance(roles, dict) or not roles:
             errors.append("council payload.roles must be a non-empty object")
         else:
             for rid, role in roles.items():
                 if not isinstance(role, dict) or not str(role.get("prompt") or "").strip():
                     errors.append(f"council role {rid!r} missing prompt")
-                if role.get("model_id"):
+                elif role.get("model_id"):
                     errors.append(f"council role {rid!r} must clear model_id before publishing")
 
     integrity = pkg.get("integrity")

@@ -1,11 +1,11 @@
 {
   "kind": "strategy",
   "package_id": "astra-official/v3-council-conservative-guardian",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "metadata": {
-    "name": "V3 多模型投委会否决（保守防守版）",
+    "name": "多模型投委会套件 · 风险否决",
     "summary": "由多角色投委会对 4H 候选机会进行二次会审，仅高共识、低波动失真标的放行。",
-    "description_md": "## V3 多模型投委会否决（保守防守版）\n\n由多角色投委会对 4H 候选机会进行二次会审，仅高共识、低波动失真标的放行。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
+    "description_md": "## 多模型投委会套件 · 风险否决\n\n由多角色投委会对 4H 候选机会进行二次会审，仅高共识、低波动失真标的放行。\n\n### 使用条件与局限\n附带三席位投委会草稿。实际运行使用本机投委会，启用前请检查席位和模型绑定。多模型会增加延迟和费用。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
     "author": {
       "handle": "astraquant-official",
       "display_name": "AstraQuant Team",
@@ -52,11 +52,59 @@
       "ASTRA_MAX_LEVERAGE": 3.0,
       "ASTRA_RISK_PER_TRADE_RATIO": 0.01,
       "ASTRA_MIN_RISK_REWARD": 1.8
+    },
+    "embedded_council": {
+      "enabled": false,
+      "consensus_mode": "unanimous",
+      "timeout_seconds": 60.0,
+      "max_cycle_budget_usd": 0.0,
+      "max_cycle_tokens": 0,
+      "roles": {
+        "macro_guard": {
+          "id": "macro_guard",
+          "name": "宏观与大盘守卫",
+          "role_title": "Macro Strategist",
+          "description": "把关 BTC 大盘方向与波动率环境",
+          "weight": 0.4,
+          "temperature": 0.1,
+          "reasoning_effort": "medium",
+          "enabled": true,
+          "is_arbitrator": false,
+          "model_id": "",
+          "prompt": "严格核查 BTC 宏观趋势与全市场波动状态，大盘逆向或插针风险显著时直接否决。"
+        },
+        "micro_exec": {
+          "id": "micro_exec",
+          "name": "微观执行官",
+          "role_title": "Execution Officer",
+          "description": "审核止损几何、滑点与净盈亏比",
+          "weight": 0.3,
+          "temperature": 0.1,
+          "reasoning_effort": "low",
+          "enabled": true,
+          "is_arbitrator": false,
+          "model_id": "",
+          "prompt": "核查入场点位距离止损与阻力位几何关系，净盈亏比不足或离阻力过近一律否决。"
+        },
+        "cio": {
+          "id": "cio",
+          "name": "风控终审官",
+          "role_title": "Final Risk Officer",
+          "description": "一票否决制终审",
+          "weight": 0.3,
+          "temperature": 0.1,
+          "reasoning_effort": "medium",
+          "enabled": true,
+          "is_arbitrator": true,
+          "model_id": "",
+          "prompt": "遵循一票否决原则：只要任一席位提出有效风险异议，立即输出观望不交易。"
+        }
+      }
     }
   },
   "format": "astra-package",
   "spec_version": "1.0",
   "integrity": {
-    "canonical_sha256": "154d037bac1eee781ba8447c2b30d205aa5142f4238161c9bae22f47b03236a7"
+    "canonical_sha256": "e98c055ca11ea3dcbf94ffe294ea854bea0c2bbd5694ce8a03fef308e5bc14eb"
   }
 }

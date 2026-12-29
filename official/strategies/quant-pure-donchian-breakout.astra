@@ -1,11 +1,11 @@
 {
   "kind": "strategy",
   "package_id": "astra-official/quant-pure-donchian-breakout",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "metadata": {
-    "name": "纯量化 4H 唐奇安突破（零 Token 确定性）",
+    "name": "纯量化套件 · 唐奇安通道突破",
     "summary": "100% 确定性 4H 收盘突破 60 根唐奇安通道 + 14 日动量确认，无需 LLM API 费用。",
-    "description_md": "## 纯量化 4H 唐奇安突破（零 Token 确定性）\n\n100% 确定性 4H 收盘突破 60 根唐奇安通道 + 14 日动量确认，无需 LLM API 费用。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
+    "description_md": "## 纯量化套件 · 唐奇安通道突破\n\n100% 确定性 4H 收盘突破 60 根唐奇安通道 + 14 日动量确认，无需 LLM API 费用。\n\n### 使用条件与局限\n无需模型。区间内的短暂突破可能反复触发止损，回放时计入手续费与滑点。\n\n### 使用建议\n- 导入后先使用历史回放（Replay）与 Shadow 影子运行验证，再由管理员手动确认激活。\n- 兼容 OKX / Gate / Binance 三专版。",
     "author": {
       "handle": "astraquant-official",
       "display_name": "AstraQuant Team",
@@ -86,6 +86,6 @@
   "format": "astra-package",
   "spec_version": "1.0",
   "integrity": {
-    "canonical_sha256": "824c90913024e175488ed68889c9e394bf7a353de35eb8f705a23f6287796ffe"
+    "canonical_sha256": "8de6c74929f2bc2c680a0ebf4bfaeb8e2041f68471492872f54048fff4d3879a"
   }
 }
