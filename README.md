@@ -1,5 +1,7 @@
 # AstraQuant Strategies & `.astra` v1.0 Protocol
 
+<a href="https://github.com/0xethanq"><img src="https://raw.githubusercontent.com/0xethanq/0xethanq/main/assets/fay.png" width="36" height="36" align="absmiddle" alt="" /> Maintained by 小菲鹅 FAY</a>
+
 Official open specification, JSON Schema, static security validator, and curated seed catalog for **AstraQuant Strategy Hub** (`community.astraquant.top`).
 
 Works seamlessly across all three AstraQuant single-venue editions:
